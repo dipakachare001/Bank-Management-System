@@ -1,0 +1,18 @@
+[
+    {
+        "name": "Dipak",
+        "age": 19,
+        "email": "dipak@gmail.com",
+        "pin": "1234",
+        "accountNo": "a24R2%r",
+        "balance": 0
+    },
+    {
+        "name": "Samir",
+        "age": 22,
+        "email": "samir@gmail.com",
+        "pin": "1457",
+        "accountNo": "d1@jx77",
+        "balance": 0
+    }
+]

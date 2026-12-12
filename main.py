@@ -10,7 +10,7 @@ class Bank:
     database = Path(__file__).parent / "data.json"
     data = []
 
-    # Load existing account details
+
     try:
         if database.exists():
             with open(database, "r") as fs:
@@ -22,13 +22,13 @@ class Bank:
     except (json.JSONDecodeError, OSError) as err:
         print("Error loading data:", err)
 
-    # Save account details
+
     @classmethod
     def __update(cls):
         with open(cls.database, "w") as fs:
             json.dump(cls.data, fs, indent=4)
 
-    # Generate account number
+    
     @classmethod
     def __accountgenerate(cls):
 
@@ -45,7 +45,7 @@ class Bank:
             if not any(i["accountNo"] == accountNo for i in cls.data):
                 return accountNo
 
-    # Find account
+
     @classmethod
     def __finduser(cls, accnumber, pin):
 
@@ -56,7 +56,7 @@ class Bank:
 
         return userdata
 
-    # Create account
+    
     def Createaccount(self):
 
         info = {
@@ -86,7 +86,7 @@ class Bank:
             Bank.data.append(info)
             Bank.__update()
 
-    # Deposit money
+
     def depositmoney(self):
 
         accnumber = input("Enter your account number: ")
@@ -113,7 +113,7 @@ class Bank:
             print("Money deposited successfully!")
             print("Available balance:", userdata[0]["balance"])
 
-    # Withdraw money
+
     def withdrawmoney(self):
 
         accnumber = input("Enter your account number: ")
@@ -140,7 +140,7 @@ class Bank:
             print("Money withdrawn successfully!")
             print("Available balance:", userdata[0]["balance"])
 
-    # Show account details
+    
     def showdetails(self):
 
         accnumber = input("Enter your account number: ")
@@ -158,7 +158,7 @@ class Bank:
             if i != "pin":
                 print(f"{i}: {userdata[0][i]}")
 
-    # Update account details
+    
     def updatedetails(self):
 
         accnumber = input("Enter your account number: ")
@@ -198,7 +198,7 @@ class Bank:
         Bank.__update()
         print("Account details updated successfully!")
 
-    # Delete account
+    
     def Delete(self):
 
         accnumber = input("Enter your account number: ")
@@ -221,7 +221,6 @@ class Bank:
             print("Account deletion cancelled.")
 
 
-# Main menu
 user = Bank()
 
 while True:
